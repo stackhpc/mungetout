@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-import pkg_resources
+from importlib.metadata import version, PackageNotFoundError
 
 try:
-    __version__ = pkg_resources.get_distribution(__name__).version
-except:  # noqa E722
+    __version__ = version(__name__)
+except PackageNotFoundError:
     __version__ = 'unknown'
